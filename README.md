@@ -82,6 +82,33 @@ In the meantime, we have added a manual synchronization button next to notes ico
     * Click **"Load unpacked"**
     * Select the entire LeetHub folder
 
+3. **(Optional) Manual installation on Firefox (version 140 or later)**
+
+    Firefox only keeps an extension permanently if it is signed by Mozilla, or if you use a build that allows unsigned add-ons. Pick one of the two options below.
+
+    First build the package from the project root, so that `manifest.json` is at the top level of the zip:
+
+    ```bash
+    zip -r ../leethub.xpi manifest.json assets src
+    ```
+
+    **a) Firefox Developer Edition (or Nightly/ESR), no account needed**
+
+    * Install <a href="https://www.mozilla.org/firefox/developer/">Firefox Developer Edition</a>
+    * Go to ```about:config```, accept the warning, and set ```xpinstall.signatures.required``` to ```false```
+    * Go to ```about:addons```, click the gear icon, choose **Install Add-on From File...** and select ```leethub.xpi```
+    * Open LeetHub-3.0 -> **Permissions** and allow access to leetcode.com, leetcode.cn, github.com and api.github.com
+
+    **b) Regular Firefox, signed by Mozilla (unlisted, not published)**
+
+    * Create a free account at <a href="https://addons.mozilla.org/developers/">addons.mozilla.org/developers</a>
+    * Go to <a href="https://addons.mozilla.org/developers/addon/submit/distribution">Submit a New Add-on</a>, choose **On your own** (unlisted), and upload the zip. It will not appear in any public listing
+    * When validation and signing finish, download the signed ```.xpi``` from the **Versions** page
+    * In Firefox, go to ```about:addons```, click the gear icon, choose **Install Add-on From File...** and select the signed ```.xpi```
+    * Open LeetHub-3.0 -> **Permissions** and allow access to the sites listed above
+
+    To update, raise ```version``` in ```manifest.json```, rebuild, and install again. Keep the add-on ID unchanged so your stored data is kept. Signed builds need a higher version number for every upload.
+
 
 ## Setup
 

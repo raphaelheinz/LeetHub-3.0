@@ -631,7 +631,8 @@ function getToolTip() {
       toolTip.textContent =
         'You may select from earlier submissions to push. \r\n\r\n You may maintain multiple versions by adding a suffix with a right-click.';
       toolTip.className =
-        'fixed bg-sd-popover text-sd-popover-foreground rounded-sd-md z-modal text-xs text-left font-normal whitespace-pre-line shadow w-48 p-2 border-sd-border border cursor-default translate-y-20 transition-opacity opacity-0 duration-300 group-hover:opacity-100';
+        // anchored under the button, pointer-events only while the button group is hovered
+        'absolute top-full right-0 bg-sd-popover text-sd-popover-foreground rounded-sd-md z-modal text-xs text-left font-normal whitespace-pre-line shadow w-48 p-2 border-sd-border border cursor-default transition-opacity opacity-0 duration-300 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto';
       toolTip.appendChild(getDontShowContainer());
       toolTip.addEventListener('click', event => event.stopPropagation());
     }
@@ -654,9 +655,7 @@ function getDontShowContainer() {
     event.stopPropagation();
     if (this.checked) {
       chrome.storage.local.set({ dontShowToolTip: true });
-      document.getElementById('toolTip').className = document
-        .getElementById('toolTip')
-        .className.replace('group-hover:opacity-100', '');
+      document.getElementById('toolTip').remove();
     }
   });
 
