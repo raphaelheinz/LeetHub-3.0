@@ -15,8 +15,25 @@
     "128": "assets/thumbnail.png"
   },
   "background": {
-    "service_worker": "src/js/background.js"
+    "service_worker": "src/js/background.js",
+    "scripts": ["src/js/background.js"]
   },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{bdca1f4f-8806-4fa5-a3eb-dde334a5f16f}",
+      "data_collection_permissions": { "required": ["none"] },
+      "strict_min_version": "140.0"
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  },
+  "host_permissions": [
+    "https://leetcode.com/*",
+    "https://leetcode.cn/*",
+    "https://github.com/*",
+    "https://api.github.com/*"
+  ],
   "permissions": [
     "unlimitedStorage",
     "storage"
